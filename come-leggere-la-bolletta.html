@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Come leggere la bolletta della luce, voce per voce | Fuori Programma</title>
+  <meta name="description" content="Una bolletta della luce di esempio da toccare: ogni voce spiegata in modo semplice, più dove trovare le informazioni nelle bollette di Enel, Edison, Plenitude, A2A e Hera.">
+  <link rel="canonical" href="https://fuori-programma.github.io/come-leggere-la-bolletta.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231D2F8F'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F4F7FC;
+      --grid: #DAE2F2;
+      --ink: #1D2F8F;
+      --text: #161B3D;
+      --muted: #4A5278;
+      --red: #C22B20;
+      --mark: #FFE98A;
+      --white: #FFFFFF;
+      --dash: #B9C4E4;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--text);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+    .wrap { width: min(1120px, 100% - 2rem); margin-inline: auto; }
+    .narrow { width: min(820px, 100% - 2rem); margin-inline: auto; }
+
+    .skip {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 10;
+    }
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    /* Header */
+    .site-header .wrap {
+      display: flex; flex-wrap: wrap; gap: .75rem 2rem;
+      align-items: center; justify-content: space-between;
+      padding: 1.25rem 0;
+    }
+    .brand {
+      font-weight: 800; font-size: 1.3rem; letter-spacing: -.01em;
+      color: var(--ink); text-decoration: none;
+    }
+    .site-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+    .site-nav a { color: var(--text); text-underline-offset: 4px; }
+
+    /* Testata della guida */
+    .guida-testa { padding: clamp(1.5rem, 5vw, 3.5rem) 0 clamp(1.5rem, 4vw, 2.5rem); }
+    .torna { display: inline-block; margin-bottom: 1.25rem; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.04; letter-spacing: -.025em; font-weight: 750; color: var(--ink);
+    }
+    .lead { max-width: 40rem; margin: 0; font-size: 1.2rem; color: var(--muted); }
+    .azioni { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.5rem; }
+    .btn {
+      display: inline-block; background: var(--ink); color: #fff; border: 1.5px solid var(--ink);
+      padding: .8rem 1.3rem; border-radius: 6px; font: inherit; font-weight: 700; cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: #15236F; }
+    .btn.secondario { background: var(--white); color: var(--ink); }
+    .btn.secondario:hover { background: var(--paper); }
+
+    /* Sezioni */
+    .section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+    .section.band { background: var(--white); border-block: 1.5px solid var(--ink); }
+    .section-head { max-width: 40rem; margin-bottom: 1.75rem; }
+    h2 {
+      margin: 0 0 .6rem; font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+      line-height: 1.1; letter-spacing: -.02em; font-weight: 750; color: var(--ink);
+    }
+    .section-head p { margin: 0; color: var(--muted); }
+
+    /* Bolletta di esempio */
+    .avviso-esempio {
+      margin: 0 0 1rem; padding: .6rem .9rem; background: var(--mark);
+      border-radius: 4px; font-size: .95rem; color: var(--text);
+    }
+    .fattura {
+      background: var(--white); border: 1.5px solid var(--ink); border-radius: 4px;
+      box-shadow: 8px 8px 0 rgba(29, 47, 143, .12);
+    }
+    .fattura-testa {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem;
+      padding: .8rem 1.25rem; background: var(--ink); color: #fff; font-weight: 700;
+    }
+    .voce { border-top: 1px dashed var(--dash); }
+    .fattura-testa + .voce { border-top: 0; }
+    .voce-btn {
+      display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+      background: none; border: 0; padding: 1rem 1.25rem; cursor: pointer;
+    }
+    .voce-btn[aria-expanded="true"] { background: #FBF3F2; box-shadow: inset 4px 0 0 var(--red); }
+    .voce-btn:focus-visible { outline-offset: -3px; }
+    .voce-riga-titolo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem 1rem; margin-bottom: .4rem; }
+    .voce-titolo { font-weight: 750; color: var(--ink); font-size: 1.1rem; }
+    .tocca {
+      font-family: "Caveat", cursive; font-weight: 600; font-size: 1.35rem; color: var(--red);
+      transform: rotate(-3deg); display: inline-block;
+    }
+    .voce-btn[aria-expanded="true"] .tocca { visibility: hidden; }
+    .riga { display: flex; justify-content: space-between; gap: 1rem; padding: .12rem 0; font-variant-numeric: tabular-nums; }
+    .riga .v { white-space: nowrap; text-align: right; }
+    .riga.tot { font-weight: 700; border-top: 1px solid var(--dash); margin-top: .35rem; padding-top: .4rem; }
+    .riga.grande .v { font-size: 1.5rem; font-weight: 750; color: var(--ink); }
+
+    .spieg {
+      margin: 0 1.25rem 1.25rem; padding: 1rem 1.1rem; background: var(--paper);
+      border-left: 3px solid var(--red); border-radius: 0 6px 6px 0;
+    }
+    .spieg h3 { margin: 0 0 .4rem; font-size: 1.15rem; color: var(--ink); }
+    .spieg p { margin: .5rem 0; }
+    .spieg .penna {
+      font-family: "Caveat", cursive; font-weight: 600; font-size: 1.4rem; color: var(--red); margin-right: .25rem;
+    }
+
+    /* Ripartizione */
+    .ripartizione { display: flex; height: 2.25rem; border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; }
+    .ripartizione span { display: block; height: 100%; }
+    .leggenda { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .5rem 1.5rem; }
+    .leggenda li { display: flex; align-items: baseline; gap: .6rem; font-variant-numeric: tabular-nums; }
+    .leggenda .sw { flex: none; width: .9rem; height: .9rem; border: 1px solid var(--ink); border-radius: 2px; transform: translateY(.1rem); }
+    .leggenda .eur { margin-left: auto; white-space: nowrap; font-weight: 700; }
+    .c1 { background: #1D2F8F; } .c2 { background: #4C63D2; } .c3 { background: #8FA1EA; }
+    .c4 { background: #C22B20; } .c5 { background: #E9B949; }
+    .conclusione { margin: 1.25rem 0 0; max-width: 40rem; }
+
+    /* Fornitori */
+    .prov-scelta { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
+    .prov-btn {
+      font: inherit; font-weight: 600; color: var(--ink); background: var(--white);
+      border: 1.5px solid var(--ink); border-radius: 6px; padding: .55rem 1rem; cursor: pointer;
+    }
+    .prov-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .prov-panel h3 { margin: 0 0 .25rem; font-size: 1.5rem; color: var(--ink); }
+    .prov-nota { margin: 0 0 1rem; color: var(--muted); max-width: 40rem; }
+    .dove { margin: 0; border-top: 1.5px solid var(--ink); }
+    .dove > div { display: grid; grid-template-columns: 13rem 1fr; gap: .25rem 1.5rem; padding: .8rem 0; border-bottom: 1px dashed var(--dash); }
+    .dove dt { font-weight: 700; }
+    .dove dd { margin: 0; max-width: 44rem; }
+
+    /* Controlli */
+    .controlli { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+    .controlli li { padding: 1rem 0; border-bottom: 1px dashed var(--dash); }
+    .controlli strong { display: block; color: var(--ink); font-size: 1.1rem; }
+    .controlli p { margin: .2rem 0 0; max-width: 44rem; }
+
+    .box { border-top: 4px solid var(--ink); padding-top: .9rem; margin-bottom: 2rem; max-width: 44rem; }
+    .box h3 { margin: 0 0 .5rem; font-size: 1.3rem; color: var(--ink); }
+    .box p { margin: .5rem 0; }
+    .box a { color: var(--ink); text-underline-offset: 3px; }
+
+    /* Fonti e footer */
+    .fonti { font-size: .95rem; color: var(--muted); }
+    .fonti ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+    .fonti li { margin: .25rem 0; }
+    .fonti a { color: var(--ink); text-underline-offset: 3px; }
+    .site-footer {
+      background: var(--white); border-top: 1.5px solid var(--ink);
+      padding: 2rem 0 3rem; color: var(--muted); font-size: .95rem;
+    }
+    .site-footer p { margin: 0 0 .5rem; max-width: 46rem; }
+    .site-footer strong { color: var(--ink); }
+
+    @media (max-width: 700px) {
+      .dove > div { grid-template-columns: 1fr; }
+    }
+  </style>
+  <noscript>
+    <style>
+      .spieg[hidden], .prov-panel[hidden] { display: block !important; }
+      .prov-scelta, #apri-tutte, .tocca { display: none; }
+      .prov-panel { margin-bottom: 2rem; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Fuori Programma</a>
+      <nav class="site-nav" aria-label="Principale">
+        <a href="#esempio">Bolletta di esempio</a>
+        <a href="#fornitore">Il tuo fornitore</a>
+        <a href="#controlli">Controlli</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="guida-testa">
+      <div class="wrap">
+        <a class="torna" href="index.html">Torna alla home</a>
+        <h1>Come leggere la bolletta della luce, voce per voce</h1>
+        <p class="lead">Qui sotto trovi una bolletta di esempio. Toccane una parte e ti spieghiamo cosa significa, quali numeri guardare e dove si nascondono gli errori. Poi vedi dove trovare le stesse informazioni nella bolletta del tuo fornitore.</p>
+        <div class="azioni">
+          <a class="btn" href="#esempio">Guarda la bolletta di esempio</a>
+          <a class="btn secondario" href="#fornitore">Cerca il tuo fornitore</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="esempio">
+      <div class="narrow">
+        <div class="section-head">
+          <h2>Una bolletta, dieci parti</h2>
+          <p>Tocca una parte della bolletta per aprire la spiegazione. Il percorso è lo stesso che fai con la bolletta vera: dall'alto verso il basso.</p>
+        </div>
+        <p class="avviso-esempio"><strong>Bolletta di fantasia.</strong> Il fornitore non esiste e nomi, codici e numeri sono inventati: servono solo a spiegare come si legge.</p>
+        <div class="azioni" style="margin: 0 0 1.25rem;">
+          <button class="btn secondario" id="apri-tutte" type="button">Apri tutte le spiegazioni</button>
+        </div>
+
+        <div class="fattura">
+          <div class="fattura-testa">
+            <span>Energia Esempio S.p.A.</span>
+            <span>Bolletta di energia elettrica</span>
+          </div>
+
+          <div class="voce">
+            <button class="voce-btn" type="button" aria-expanded="false" aria-controls="sp-cliente">
+              <span class="voce-riga-titolo"><span class="voce-titolo">Fornitore, cliente e codice cliente</span><span class="tocca">tocca per capire</span></span>
+              <span class="riga"><span>Intestatario</span><span class="v">Cliente Esempio</span></span>
+              <span class="riga"><span>Codice cliente</span><span class="v">000000000</span></span>
+              <span class="riga"><span>Indirizzo della fornitura</span><span class="v">Via Esempio 1, 00100 Città</span></span>
+              <span class="riga"><span>Bolletta n. 2026/000123 del</span><span class="v">12/11/2026</span></span>
+            </button>
+            <div class="spieg" id="sp-cliente" hidden>
+              <h3>Chi è chi</h3>
+              <p>Il <strong>fornitore</strong> è l'azienda a cui paghi la bolletta e da cui hai scelto di comprare l'energia. Non è lui che porta la corrente fino a casa tua: quello lo fa il <strong>distributore</strong>, che è lo stesso per tutti nella tua zona.</p>
+              <p>Il <strong>codice cliente</strong> è il numero che ti chiedono quando chiami l'assistenza o entri nell'area clienti. L'<strong>indirizzo della fornitura</strong> è dove si trova il contatore, che può essere diverso da dove ricevi la posta.</p>
+              <p><span class="penna">Cosa controllare:</span> che nome e indirizzo siano giusti. Se il contratto è ancora intestato a chi viveva prima di te, serve una voltura, cioè il cambio di intestatario sullo stesso contatore.</p>
+            </div>
+          </div>
+
+          <div class="voce">
+            <button class="voce-btn" type="button" aria-expanded="false" aria-controls="sp-totale">
+              <span class="voce-riga-titolo"><span class="voce-titolo">Periodo, totale e scadenza</span><span class="tocca">tocca per capire</span></span>
+              <span class="riga"><span>Periodo di fatturazione</span><span class="v">01/09/2026 - 31/10/2026</span></span>
+              <span class="riga"><span>Giorni</span><span class="v">61</span></span>
+              <span class="riga"><span>Scadenza</span><span class="v">03/12/2026</span></span>
+              <span class="riga"><span>Pagamento</span><span class="v">Addebito automatico</span></span>
+              <span class="riga tot grande"><span>Totale da pagare</span><span class="v">118,24 €</span></span>
+            </button>
+            <div class="spieg" id="sp-totale" hidden>
+              <h3>Quanto, per quanto tempo e entro quando</h3>
+              <p>Il <strong>periodo</strong> è il tempo che la bolletta copre. Per le case la bolletta della luce arriva di solito ogni due mesi, e in questo esempio sono 61 giorni.</p>
+              <p>Il <strong>totale</strong> mette insieme tutto: energia, costi di rete, oneri, tasse e canone TV. Più sotto vedrai da dove arriva ogni euro.</p>
+              <p>Dopo la <strong>scadenza</strong> il fornitore può addebitare interessi di mora e spese di sollecito, quindi conviene attivare l'addebito automatico sul conto o segnarsi la data.</p>
+              <p><span class="penna">Cosa controllare:</span> che il periodo continui da dove finiva la bolletta precedente, senza buchi né giorni in comune, e che la scadenza ti lasci il tempo di pagare.</p>
+            </div>
+          </div>
+
+          <div class="voce">
+            <button class="voce-btn" type="button" aria-expanded="false" aria-controls="sp-fornitura">
+              <span class="voce-riga-titolo"><span class="voce-titolo">Dati della fornitura</span><span class="tocca">tocca per capire</span></span>
+              <span class="riga"><span>POD</span><span class="v">IT000E00000000</span></span>
+              <span class="riga"><span>Potenza impegnata</span><span class="v">3 kW</span></span>
+              <span class="riga"><span>Potenza disponibile</span><span class="v">3,3 kW</span></span>
+              <span class="riga"><span>Uso</span><span class="v">Domestico, residente</span></span>
+              <span class="riga"><span>Contatore</span><span class="v">Elettronico telegestito</span></span>
+              <span class="riga"><span>Mercato</span><span class="v">Libero</span></span>
+            </button>
+            <div class="spieg" id="sp-fornitura" hidden>
+              <h3>La carta d'identità del tuo contatore</h3>
+              <p>Il <strong>POD</strong> è un codice di 14 o 15 caratteri che inizia sempre con IT. Identifica il punto in cui la corrente entra in casa tua, come un codice fiscale del contatore. Ti serve per confrontare le offerte e per cambiare fornitore.</p>
+              <p>La <strong>potenza impegnata</strong> sono i kW che puoi usare insieme, per esempio forno, lavatrice e asciugacapelli accesi contemporaneamente. Nelle case è molto comune avere 3 kW. La <strong>potenza disponibile</strong> è quella che il contatore consente davvero prima di staccare, di solito un po' sopra la prima.</p>
+              <p>Le voci <strong>uso domestico</strong> e <strong>residente</strong> contano, perché decidono quali tasse e agevolazioni ti vengono applicate.</p>
+              <p><span class="penna">Cosa controllare:</span> che la potenza sia quella del contratto e adatta a come vivi, perché ogni kW in più si paga ogni mese, e che l'uso sia segnato come residente se nella casa hai la residenza.</p>
+            </div>
+          </div>
+
+          <div class="voce">
+            <button class="voce-btn" type="button" aria-expanded="false" aria-controls="sp-consumi">
+              <span class="voce-riga-titolo"><span class="voce-titolo">Consumi e letture</span><span class="tocca">tocca per capire</span></span>
+              <span class="riga"><span>Lettura iniziale (31/08/2026), rilevata</span><span class="v">4.210 kWh</span></span>
+              <span class="riga"><span>Lettura finale (31/10/2026), rilevata</span><span class="v">4.530 kWh</span></span>
+              <span class="riga"><span>Consumo F1 / F2 / F3</span><span class="v">105 / 88 / 127 kWh</span></span>
+              <span class="riga"><span>Stesso periodo dell'anno scorso</span><span class="v">298 kWh</span></span>
+              <span class="riga"><span>Consumo degli ultimi 12 mesi</span><span class="v">1.950 kWh</span></span>
+              <span class="riga tot"><span>Consumo del periodo</span><span class="v">320 kWh</span></span>
+            </button>
+            <div class="spieg" id="sp-consumi" hidden>
+              <h3>Quanta energia hai usato</h3>
+              <p>Il <strong>kWh</strong> (chilowattora) è l'unità con cui si misura l'energia: un apparecchio da 1.000 watt acceso per un'ora consuma 1 kWh. Il consumo del periodo è la lettura finale meno quella iniziale: 4.530 meno 4.210 fa 320 kWh.</p>
+              <p>Una lettura può essere <strong>rilevata</strong> (letta davvero dal distributore o dal contatore elettronico) oppure <strong>stimata</strong> (calcolata sulla base dei consumi passati). Una stima può sbagliare, e poi viene corretta con un conguaglio nelle bollette successive. L'<strong>autolettura</strong> è la lettura che comunichi tu; se il contatore è telegestito di solito non serve.</p>
+              <p>Le <strong>fasce</strong> dividono i consumi per orario: F1 nei giorni feriali dalle 8 alle 19, F2 nei feriali dalle 7 alle 8 e dalle 19 alle 23 e il sabato dalle 7 alle 23, F3 di notte, la domenica e nei festivi. Se la tua offerta è a prezzo unico, come questa, le fasce sono solo un'informazione e non cambiano il prezzo.</p>
+              <p><span class="penna">Cosa controllare:</span> se la lettura è stimata, confrontala con quella che vedi sul tuo contatore, e se è molto diversa chiedi una rettifica. Confronta anche il consumo con lo stesso periodo dell'anno scorso: se è molto più alto, qualcosa è cambiato in casa o nella lettura.</p>
+            </div>
+          </div>
+
+          <div class="voce">
+            <button class="voce-btn" type="button" aria-expanded="false" aria-controls="sp-materia">
+              <span class="voce-riga-titolo"><span class="voce-titolo">Spesa per la materia energia</span><span class="tocca">tocca per capire</span></span>
+              <span class="riga"><span>Energia: 320 kWh × 0,125 €/kWh</span><span class="v">40,00 €</span></span>
+              <span class="riga"><span>Commercializzazione: 2 mesi × 9,00 €</span><span class="v">18,00 €</span></span>
+              <span class="riga"><span>Dispacciamento e altri costi: 320 kWh × 0,020 €/kWh</span><span class="v">6,40 €</span></span>
+              <span class="riga tot"><span>Totale materia energia</span><span class="v">64,40 €</span></span>
+            </button>
+            <div class="spieg" id="sp-materia" hidden>
+              <h3>Quello che compri dal fornitore</h3>
+              <p>È il costo dell'energia che ti vende il fornitore. Di solito ha una <strong>quota fissa</strong>, che paghi a prescindere dai consumi, e una <strong>quota energia</strong>, che dipende dai kWh usati. Qui rientrano anche i costi per tenere in equilibrio la rete elettrica.</p>
+              <p>È la voce in cui le offerte dei fornitori si differenziano. Le altre voci, cioè rete, oneri e tasse, sono fissate a livello nazionale e sono uguali per tutti.</p>
+              <p><span class="penna">Cosa controllare:</span> che il prezzo per kWh sia quello scritto nel tuo contratto. Se l'offerta è a prezzo variabile, legato per esempio all'indice PUN, controlla il valore applicato in quel periodo.</p>
+            </div>
+          </div>
+
+          <div class="voce">
+            <button class="voce-btn" type="button" aria-expanded="false" aria-controls="sp-rete">
+              <span class="voce-riga-titolo"><span class="voce-titolo">Spesa per il trasporto e la gestione del contatore</span><span class="tocca">tocca per capire</span></span>
+              <span class="riga"><span>Quota fissa: 2 mesi × 1,80 €</span><span class="v">3,60 €</span></span>
+              <span class="riga"><span>Quota potenza: 3 kW × 2 mesi × 1,70 €</span><span class="v">10,20 €</span></span>
+              <span class="riga"><span>Quota energia: 320 kWh × 0,0090 €/kWh</span><span class="v">2,88 €</span></span>
+              <span class="riga tot"><span>Totale trasporto e contatore</span><span class="v">16,68 €</span></span>
+            </button>
+            <div class="spieg" id="sp-rete" hidden>
+              <h3>Il costo di portare la corrente a casa</h3>
+              <p>Copre il trasporto e la distribuzione dell'energia fino al tuo contatore e la misura dei consumi. Queste cifre le stabilisce l'Autorità per l'energia (ARERA) e vengono aggiornate periodicamente. Non le decide il fornitore, quindi cambiare fornitore non le riduce.</p>
+              <p>Ha tre parti: la <strong>quota fissa</strong> (un importo fisso nel tempo), la <strong>quota potenza</strong> (dipende dai kW impegnati) e la <strong>quota energia</strong> (dipende dai kWh consumati).</p>
+              <p><span class="penna">Cosa controllare:</span> la quota potenza, che segue i kW del contatore. Se hai molta più potenza di quanta ne usi, ogni mese paghi qualcosa in più per niente.</p>
+            </div>
+          </div>
+
+          <div class="voce">
+            <button class="voce-btn" type="button" aria-expanded="false" aria-controls="sp-oneri">
+              <span class="voce-riga-titolo"><span class="voce-titolo">Spesa per oneri di sistema</span><span class="tocca">tocca per capire</span></span>
+              <span class="riga"><span>Quota energia: 320 kWh × 0,030 €/kWh</span><span class="v">9,60 €</span></span>
+              <span class="riga tot"><span>Totale oneri di sistema</span><span class="v">9,60 €</span></span>
+            </button>
+            <div class="spieg" id="sp-oneri" hidden>
+              <h3>Costi che si dividono tra tutti</h3>
+              <p>Sono importi che coprono costi di interesse generale del sistema elettrico, per esempio il sostegno alle energie rinnovabili. Li pagano tutti i clienti. Nell'elenco delle componenti compaiono sigle come ASOS e ARIM.</p>
+              <p>Per le case dove hai la residenza di solito paghi solo la parte che dipende dai consumi, non una quota fissa.</p>
+              <p><span class="penna">Cosa controllare:</span> poco, perché questa voce non dipende dal fornitore. Se ti viene addebitata una quota fissa e la casa è la tua residenza, vale la pena chiedere perché.</p>
+            </div>
+          </div>
+
+          <div class="voce">
+            <button class="voce-btn" type="button" aria-expanded="false" aria-controls="sp-imposte">
+              <span class="voce-riga-titolo"><span class="voce-titolo">Imposte e IVA</span><span class="tocca">tocca per capire</span></span>
+              <span class="riga"><span>Accisa: 20 kWh × 0,0227 €/kWh (300 kWh esenti)</span><span class="v">0,45 €</span></span>
+              <span class="riga"><span>Imponibile IVA (90,68 € + 0,45 €)</span><span class="v">91,13 €</span></span>
+              <span class="riga"><span>IVA 10%</span><span class="v">9,11 €</span></span>
+              <span class="riga tot"><span>Totale imposte</span><span class="v">9,56 €</span></span>
+            </button>
+            <div class="spieg" id="sp-imposte" hidden>
+              <h3>Le tasse sulla luce</h3>
+              <p>L'<strong>accisa</strong> è un'imposta dello Stato calcolata sui kWh. Per chi ha la residenza e una potenza fino a 3 kW, i primi 150 kWh di ogni mese sono esenti, a condizione di non superare certi consumi: con potenza fino a 1,5 kW l'esenzione vale per consumi fino a 150 kWh al mese, con potenza oltre 1,5 e fino a 3 kW per consumi fino a 220 kWh al mese. Oltre quelle soglie l'esenzione si riduce. Nell'esempio, su 320 kWh in due mesi ne sono esenti 300, quindi paghi l'accisa solo su 20.</p>
+              <p>L'<strong>IVA</strong> per l'uso domestico è del 10% e si applica a tutta la spesa per l'energia e alla accisa.</p>
+              <p><span class="penna">Cosa controllare:</span> che l'aliquota IVA sia il 10%. Se vedi il 22% su una casa in cui abiti, chiedi il motivo: può succedere, per esempio, per pertinenze o pompe di calore quando non è stata presentata la richiesta per l'aliquota agevolata.</p>
+            </div>
+          </div>
+
+          <div class="voce">
+            <button class="voce-btn" type="button" aria-expanded="false" aria-controls="sp-canone">
+              <span class="voce-riga-titolo"><span class="voce-titolo">Canone TV</span><span class="tocca">tocca per capire</span></span>
+              <span class="riga"><span>Canone TV: rata di settembre e ottobre</span><span class="v">18,00 €</span></span>
+              <span class="riga"><span>Voce non soggetta a IVA</span><span class="v"></span></span>
+            </button>
+            <div class="spieg" id="sp-canone" hidden>
+              <h3>Una tassa che passa dalla bolletta</h3>
+              <p>Il canone Rai non fa parte del prezzo dell'energia: è una tassa, e il fornitore la incassa per conto dello Stato. Per il 2026 le fonti che abbiamo consultato indicano 90 euro l'anno, addebitati nella bolletta della luce delle case dove hai la residenza in dieci rate mensili da gennaio a ottobre. Con una bolletta bimestrale sono cinque rate da 18 euro, ed è per questo che nell'esempio, che chiude a ottobre, compare l'ultima. Da novembre non viene più addebitato per l'anno in corso.</p>
+              <p>Il canone non è soggetto a IVA e non si paga per le seconde case.</p>
+              <p><span class="penna">Cosa controllare:</span> se non hai un televisore puoi presentare una dichiarazione sostitutiva entro il 31 gennaio, e ci sono esenzioni per chi ha più di 75 anni e un reddito basso. Importi e regole possono cambiare, quindi verifica sul sito dell'Agenzia delle Entrate.</p>
+            </div>
+          </div>
+
+          <div class="voce">
+            <button class="voce-btn" type="button" aria-expanded="false" aria-controls="sp-offerta">
+              <span class="voce-riga-titolo"><span class="voce-titolo">Offerta e scadenza del prezzo</span><span class="tocca">tocca per capire</span></span>
+              <span class="riga"><span>Offerta</span><span class="v">Casa Prezzo Fisso 12</span></span>
+              <span class="riga"><span>Tipo di prezzo</span><span class="v">Fisso</span></span>
+              <span class="riga"><span>Condizioni economiche valide fino al</span><span class="v">31/03/2027</span></span>
+            </button>
+            <div class="spieg" id="sp-offerta" hidden>
+              <h3>Il prezzo fisso ha una data di scadenza</h3>
+              <p>Un'offerta a prezzo fisso blocca il prezzo dell'energia solo per un periodo. Quando le condizioni economiche scadono, il fornitore ti avvisa in anticipo e ti propone nuove condizioni, che possono costare di più.</p>
+              <p>Un'offerta a <strong>prezzo variabile</strong> segue invece un indice di mercato, come il PUN, e il prezzo cambia periodicamente. In quel caso la bolletta riporta la formula e i valori usati.</p>
+              <p><span class="penna">Cosa controllare:</span> segna la data di scadenza sul calendario e confronta le offerte due o tre mesi prima. Cambiare fornitore è gratuito e non serve cambiare contatore né si resta senza corrente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="ripartizione">
+      <div class="narrow">
+        <div class="section-head">
+          <h2>Dove va a finire ogni euro</h2>
+          <p>Nell'esempio, su 118,24 € totali.</p>
+        </div>
+        <div class="ripartizione" role="img" aria-label="Ripartizione del totale: materia energia 54,5%, trasporto e contatore 14,1%, oneri di sistema 8,1%, imposte 8,1%, canone TV 15,2%">
+          <span class="c1" style="width:54.46%"></span>
+          <span class="c2" style="width:14.11%"></span>
+          <span class="c3" style="width:8.12%"></span>
+          <span class="c4" style="width:8.09%"></span>
+          <span class="c5" style="width:15.22%"></span>
+        </div>
+        <ul class="leggenda">
+          <li><span class="sw c1"></span><span>Materia energia</span><span class="eur">64,40 € (54%)</span></li>
+          <li><span class="sw c2"></span><span>Trasporto e contatore</span><span class="eur">16,68 € (14%)</span></li>
+          <li><span class="sw c3"></span><span>Oneri di sistema</span><span class="eur">9,60 € (8%)</span></li>
+          <li><span class="sw c4"></span><span>Imposte e IVA</span><span class="eur">9,56 € (8%)</span></li>
+          <li><span class="sw c5"></span><span>Canone TV</span><span class="eur">18,00 € (15%)</span></li>
+        </ul>
+        <p class="conclusione">Poco più della metà di quello che paghi è l'energia vera e propria. Il resto è rete, oneri, tasse e canone TV, voci uguali per tutti. Per questo cambiare fornitore può farti risparmiare solo su quella metà.</p>
+      </div>
+    </section>
+
+    <section class="section" id="fornitore">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Dove trovi le informazioni nella bolletta del tuo fornitore</h2>
+          <p>Ogni fornitore impagina la bolletta a modo suo, ma le voci sono le stesse dell'esempio. Scegli il tuo e ti diciamo dove cercare.</p>
+        </div>
+
+        <div class="prov-scelta" role="group" aria-label="Scegli il fornitore">
+          <button class="prov-btn" type="button" aria-pressed="true" aria-controls="prov-enel">Enel Energia</button>
+          <button class="prov-btn" type="button" aria-pressed="false" aria-controls="prov-edison">Edison</button>
+          <button class="prov-btn" type="button" aria-pressed="false" aria-controls="prov-plenitude">Eni Plenitude</button>
+          <button class="prov-btn" type="button" aria-pressed="false" aria-controls="prov-a2a">A2A Energia</button>
+          <button class="prov-btn" type="button" aria-pressed="false" aria-controls="prov-hera">Hera Comm</button>
+          <button class="prov-btn" type="button" aria-pressed="false" aria-controls="prov-altro">Un altro fornitore</button>
+        </div>
+
+        <div class="prov-panel" id="prov-enel">
+          <h3>Enel Energia</h3>
+          <p class="prov-nota">Enel chiama "Scontrino dell'Energia" il dettaglio delle voci: sono le stesse dell'esempio. La disposizione può cambiare con gli aggiornamenti della bolletta.</p>
+          <dl class="dove">
+            <div><dt>Numero cliente e periodo</dt><dd>Prima pagina, in alto: codice fiscale, numero cliente, nome dell'offerta con la sua scadenza, periodo di fatturazione, numero e data della fattura.</dd></div>
+            <div><dt>Totale e scadenza</dt><dd>Prima pagina, a sinistra: il totale da pagare, diviso tra spesa per la fornitura, servizi aggiuntivi e canone TV, con scadenza, metodo di pagamento e stato dei pagamenti. A destra trovi il consumo del periodo e quello annuo per fascia.</dd></div>
+            <div><dt>POD e potenza</dt><dd>Seconda pagina, nello "Scontrino dell'Energia": POD, potenza impegnata e indirizzo della fornitura, poi i volumi fatturati e il prezzo medio unitario.</dd></div>
+            <div><dt>Offerta e prezzo</dt><dd>Seconda pagina, nel box dell'offerta: nome, tipo di prezzo, date del contratto e delle condizioni economiche. Se il prezzo è legato al PUN, qui trovi la formula e i valori usati.</dd></div>
+            <div><dt>Letture e consumi</dt><dd>Terza pagina: riepilogo delle letture (rilevate o stimate), consumi per fascia, storico e grafici degli ultimi 18 mesi.</dd></div>
+            <div><dt>Imposte e oneri di sistema</dt><dd>Quarta pagina: dettaglio fiscale con imposte, IVA e canone TV, poi gli oneri generali di sistema (ASOS e ARIM).</dd></div>
+            <div><dt>Autolettura</dt><dd>Non serve con il contatore telegestito. Con un contatore monorario non telegestito, le istruzioni sono nelle pagine finali, nella sezione "Mix energetico e altre informazioni". La lettura che comunichi vale solo dopo la convalida del distributore.</dd></div>
+            <div><dt>Area clienti</dt><dd>Entri con l'Account Enel (email o cellulare e password), collegato al codice fiscale dell'intestatario. Esistono anche l'app Enel e la Bolletta Web, che manda la bolletta via email.</dd></div>
+          </dl>
+        </div>
+
+        <div class="prov-panel" id="prov-edison" hidden>
+          <h3>Edison</h3>
+          <p class="prov-nota">Controlla la disposizione sulla tua bolletta: i fornitori la cambiano di tanto in tanto.</p>
+          <dl class="dove">
+            <div><dt>Mercato, fornitura e periodo</dt><dd>Prima pagina, nella banda in alto: mercato di riferimento, tipo di fornitura (luce o gas) e periodo.</dd></div>
+            <div><dt>Codice cliente e POD</dt><dd>Prima pagina, in alto a destra.</dd></div>
+            <div><dt>Intestatario e riferimenti</dt><dd>Prima pagina: a sinistra titolare e indirizzo di fatturazione, al centro numero della bolletta, periodo, data di emissione e informazioni sul punto di fornitura.</dd></div>
+            <div><dt>Voci di spesa e offerta</dt><dd>Nel box "Edison Informa" sulla prima pagina: riepilogo delle voci di spesa e dell'offerta sottoscritta.</dd></div>
+            <div><dt>Importo, letture e consumi</dt><dd>Nella colonna a sinistra della prima pagina: importo, calendario delle prossime emissioni e sintesi di letture e consumi.</dd></div>
+            <div><dt>Seconda pagina</dt><dd>Grafico dell'andamento dei consumi, istruzioni per l'autolettura e informazioni dell'Autorità.</dd></div>
+            <div><dt>Area clienti</dt><dd>Ti registri sul sito Edisonenergia.it. Nella sezione Bollette puoi scegliere l'addebito automatico o pagare online con carta.</dd></div>
+          </dl>
+        </div>
+
+        <div class="prov-panel" id="prov-plenitude" hidden>
+          <h3>Eni Plenitude</h3>
+          <p class="prov-nota">Controlla la disposizione sulla tua bolletta: i fornitori la cambiano di tanto in tanto.</p>
+          <dl class="dove">
+            <div><dt>Codice cliente e periodo</dt><dd>Prima pagina: codice cliente in alto a sinistra, periodo di fatturazione in alto a destra.</dd></div>
+            <div><dt>Totale</dt><dd>Prima pagina, nel box centrale a destra.</dd></div>
+            <div><dt>POD</dt><dd>Tra le informazioni della prima pagina. Per il gas, il PDR è nella seconda.</dd></div>
+            <div><dt>Autolettura</dt><dd>Le modalità per comunicarla sono nel box a sinistra della prima pagina.</dd></div>
+            <div><dt>Dettaglio dei consumi e degli importi</dt><dd>Seconda pagina. Il box a destra riporta i dati contrattuali della fornitura.</dd></div>
+            <div><dt>Voci da controllare</dt><dd>La sezione "Voci Luce: quali controllare" indica le quattro voci principali: materia energia, trasporto e gestione del contatore, oneri di sistema e imposte.</dd></div>
+            <div><dt>Area clienti</dt><dd>Nell'Area Personale consulti le bollette degli ultimi 24 mesi, lo stato dei pagamenti e i consumi. La domiciliazione bancaria si può richiedere anche dall'app Eni Plenitude.</dd></div>
+          </dl>
+        </div>
+
+        <div class="prov-panel" id="prov-a2a" hidden>
+          <h3>A2A Energia</h3>
+          <p class="prov-nota">A2A usa l'espressione "codice di fornitura" per l'identificativo della fornitura. Il POD è il codice che inizia con IT: cercalo tra i codici dell'intestazione e del box laterale.</p>
+          <dl class="dove">
+            <div><dt>Intestazione</dt><dd>Prima pagina: codice di fornitura, identificativo della bolletta e mercato.</dd></div>
+            <div><dt>Offerta</dt><dd>Primo box della prima pagina: nome dell'offerta, caratteristiche e opzioni attivabili.</dd></div>
+            <div><dt>Importo, periodo e scadenza</dt><dd>Area centrale della prima pagina: importo e periodo, data di scadenza, confronto dei consumi con l'anno precedente e modalità di pagamento.</dd></div>
+            <div><dt>Voci di costo</dt><dd>Seconda pagina: tutte le voci di costo, con imposte e ricalcoli.</dd></div>
+            <div><dt>Consumi</dt><dd>Seconda pagina: dettaglio dei consumi, grafico mese per mese e percentuale per fascia oraria.</dd></div>
+            <div><dt>Autolettura</dt><dd>Se non la invii, il fornitore usa i consumi letti dal distributore sul contatore.</dd></div>
+            <div><dt>Area clienti</dt><dd>Nell'area clienti online sul portale A2A trovi le fatture, lo storico delle bollette e i pagamenti in sospeso, e puoi pagare online.</dd></div>
+          </dl>
+        </div>
+
+        <div class="prov-panel" id="prov-hera" hidden>
+          <h3>Hera Comm</h3>
+          <p class="prov-nota">Una bolletta Hera può contenere più servizi insieme. Cerca il foglio che riguarda la luce.</p>
+          <dl class="dove">
+            <div><dt>Prima pagina</dt><dd>Intestatario, codice cliente, importi per servizio, totale, scadenza e stato dei pagamenti.</dd></div>
+            <div><dt>Fogli di sintesi</dt><dd>Ce n'è uno per ogni servizio. Riportano i dati della fornitura, il tipo di offerta, il grafico dei consumi medi giornalieri e la tabella delle letture. Il POD dovrebbe trovarsi tra i dati identificativi della fornitura.</dd></div>
+            <div><dt>Fogli di dettaglio</dt><dd>Tutte le voci che formano l'importo, divise in quota fissa, quote variabili e IVA.</dd></div>
+            <div><dt>Contatti e autolettura</dt><dd>Sul retro della prima pagina: servizio clienti per informazioni, autolettura, guasti e reclami. I fogli di sintesi indicano il termine entro cui inviare l'autolettura.</dd></div>
+            <div><dt>Pagamento</dt><dd>Nell'ultimo foglio trovi le modalità di pagamento.</dd></div>
+            <div><dt>Area clienti</dt><dd>L'area riservata sul sito Gruppohera.it serve, tra l'altro, ad attivare la bolletta elettronica e a consultare lo storico dei pagamenti.</dd></div>
+          </dl>
+        </div>
+
+        <div class="prov-panel" id="prov-altro" hidden>
+          <h3>Un altro fornitore</h3>
+          <p class="prov-nota">Le voci di spesa hanno lo stesso schema per tutti i fornitori: usa i nomi dell'esempio come parole da cercare.</p>
+          <dl class="dove">
+            <div><dt>Le voci di spesa</dt><dd>Cerca "materia energia", "trasporto e gestione del contatore", "oneri di sistema" e "imposte". Sono le voci standard della bolletta.</dd></div>
+            <div><dt>POD</dt><dd>Se la bolletta è un PDF, usa la ricerca e scrivi "POD". È un codice di 14 o 15 caratteri che inizia con IT. Lo trovi anche sul contatore.</dd></div>
+            <div><dt>Codice cliente e scadenza</dt><dd>Di solito sulla prima pagina, vicino al totale da pagare.</dd></div>
+            <div><dt>Se non trovi qualcosa</dt><dd>Entra nell'area clienti del fornitore o usa i contatti riportati in bolletta.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="controlli">
+      <div class="narrow">
+        <div class="section-head">
+          <h2>Cinque controlli prima di pagare</h2>
+          <p>Bastano due minuti e ti evitano gli errori più comuni.</p>
+        </div>
+        <ul class="controlli">
+          <li>
+            <strong>La lettura è rilevata o stimata?</strong>
+            <p>Se è stimata, confrontala con il numero sul tuo contatore. Se la stima è sbagliata, puoi chiedere una rettifica comunicando la lettura vera.</p>
+          </li>
+          <li>
+            <strong>Il periodo è giusto?</strong>
+            <p>Deve iniziare dove finiva la bolletta precedente, e i giorni devono tornare.</p>
+          </li>
+          <li>
+            <strong>La potenza è quella che serve a te?</strong>
+            <p>Deve coincidere con il contratto. Se vedi che non la usi mai tutta, chiedi se conviene ridurla, perché ogni kW in più pesa su ogni bolletta.</p>
+          </li>
+          <li>
+            <strong>Il prezzo è quello promesso, e quando scade?</strong>
+            <p>Controlla prezzo per kWh e data di fine delle condizioni economiche. Mettila in calendario.</p>
+          </li>
+          <li>
+            <strong>La bolletta è davvero quella del tuo fornitore?</strong>
+            <p>Se ricevi email o SMS con un link e un'urgenza di pagare, non cliccare. Entra dal sito o dall'app del fornitore e controlla lì.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="approfondimenti">
+      <div class="narrow">
+        <div class="box">
+          <h3>Mercato libero o tutele graduali?</h3>
+          <p>Nella prima pagina compare il mercato in cui ti trovi. Sei nel mercato libero se hai scelto tu un'offerta. Sei nel servizio a tutele graduali se non hai mai scelto un'offerta di mercato.</p>
+          <p>Secondo ARERA, nella pagina consultata a ottobre 2026, il servizio a tutele graduali per la luce finisce il 1 aprile 2027. I clienti non vulnerabili che non scelgono un'offerta passano a un'offerta di mercato del loro fornitore attuale. I clienti vulnerabili passano al servizio di maggior tutela. In qualsiasi momento puoi passare al mercato libero, gratis, senza cambiare contatore e senza restare senza corrente. Le date possono cambiare, quindi controlla la <a href="https://www.arera.it/consumatori/clienti-vulnerabili-e-servizio-tutele-graduali-1">pagina di ARERA</a>.</p>
+        </div>
+
+        <div class="box">
+          <h3>E il gas?</h3>
+          <p>La bolletta del gas ha la stessa struttura. Al posto del POD c'è il PDR, al posto della materia energia c'è la materia gas naturale e i consumi si misurano in Smc (standard metri cubi).</p>
+        </div>
+
+        <div class="box">
+          <h3>Come confrontare le offerte</h3>
+          <p>Il <a href="https://www.ilportaleofferte.it/">Portale Offerte</a> è lo strumento pubblico e gratuito, gestito da Acquirente Unico secondo le regole di ARERA, per confrontare le offerte di luce e gas. Tieni la bolletta a portata di mano mentre lo usi.</p>
+        </div>
+
+        <div class="fonti">
+          <strong>Fonti consultate il 6 dicembre 2026</strong>
+          <ul>
+            <li><a href="https://www.arera.it/en/bolletta/guida-alla-lettura-delle-voci-di-spesa">ARERA, guida alla lettura delle voci di spesa</a></li>
+            <li><a href="https://www.enel.it/content/dam/enel-it/documenti-supporto/imposte-su-forniture/imposte-forniture.pdf">Enel, imposte sulle forniture di energia elettrica</a></li>
+            <li><a href="https://www.enel.it/en-us/blog/guide/come-leggere-bolletta-luce">Enel Energia, come leggere la bolletta luce</a></li>
+            <li><a href="https://luce-gas.it/fornitori/enel/bolletta">Luce-gas.it, bolletta Enel</a></li>
+            <li><a href="https://www.facile.it/energia-luce-gas/compagnie/edison/bolletta.html">Facile.it, bolletta Edison</a></li>
+            <li><a href="https://www.facile.it/energia-luce-gas/compagnie/eni/bolletta.html">Facile.it, bolletta Eni Plenitude</a></li>
+            <li><a href="https://www.facile.it/energia-luce-gas/compagnie/a2a/bolletta.html">Facile.it, bolletta A2A</a></li>
+            <li><a href="https://www.facile.it/energia-luce-gas/compagnie/hera/bolletta.html">Facile.it, bolletta Hera</a></li>
+            <li><a href="https://www.facile.it/energia-luce-gas/guida/canone-rai-in-bolletta.html">Facile.it, canone Rai in bolletta</a></li>
+            <li><a href="https://www.affaritaliani.it/economia/canone-rai-2026-ultima-rata-ottobre-bolletta.html">Affaritaliani, canone Rai 2026</a></li>
+            <li><a href="https://www.arera.it/consumatori/clienti-vulnerabili-e-servizio-tutele-graduali-1">ARERA, clienti vulnerabili e servizio a tutele graduali</a></li>
+            <li><a href="https://www.arera.it/consumatori/il-portale-offerte">ARERA, Portale Offerte</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Fuori Programma</strong> è una guida a scopo informativo e non sostituisce un consulente. Leggi, tasse e bollette cambiano: controlla sempre le fonti ufficiali e il tuo contratto.</p>
+      <p>Aggiornato a dicembre 2026.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* Voci della bolletta */
+      var voci = [].slice.call(document.querySelectorAll('.voce-btn'));
+      function imposta(btn, aperto) {
+        btn.setAttribute('aria-expanded', aperto ? 'true' : 'false');
+        var pannello = document.getElementById(btn.getAttribute('aria-controls'));
+        if (pannello) { pannello.hidden = !aperto; }
+      }
+      voci.forEach(function (b) {
+        b.addEventListener('click', function () {
+          imposta(b, b.getAttribute('aria-expanded') !== 'true');
+        });
+      });
+      var tutte = document.getElementById('apri-tutte');
+      tutte.addEventListener('click', function () {
+        var apri = voci.some(function (b) { return b.getAttribute('aria-expanded') !== 'true'; });
+        voci.forEach(function (b) { imposta(b, apri); });
+        tutte.textContent = apri ? 'Chiudi tutte le spiegazioni' : 'Apri tutte le spiegazioni';
+      });
+
+      /* Scelta del fornitore */
+      var scelte = [].slice.call(document.querySelectorAll('.prov-btn'));
+      function mostra(id) {
+        scelte.forEach(function (b) {
+          var attivo = b.getAttribute('aria-controls') === id;
+          b.setAttribute('aria-pressed', attivo ? 'true' : 'false');
+          document.getElementById(b.getAttribute('aria-controls')).hidden = !attivo;
+        });
+      }
+      scelte.forEach(function (b) {
+        b.addEventListener('click', function () { mostra(b.getAttribute('aria-controls')); });
+      });
+      mostra('prov-enel');
+    })();
+  </script>
+</body>
+</html>
