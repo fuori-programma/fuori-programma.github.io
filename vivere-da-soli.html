@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sto per andare a vivere da solo: la guida passo passo | Fuori Programma</title>
+  <meta name="description" content="Dalla ricerca della casa al primo mese: truffe, contratto d'affitto, deposito, utenze, residenza e costi nascosti, con checklist e un calcolatore di quanto serve per entrare in casa.">
+  <link rel="canonical" href="https://fuori-programma.github.io/vivere-da-soli.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231D2F8F'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F4F7FC;
+      --grid: #DAE2F2;
+      --ink: #1D2F8F;
+      --text: #161B3D;
+      --muted: #4A5278;
+      --red: #C22B20;
+      --mark: #FFE98A;
+      --white: #FFFFFF;
+      --dash: #B9C4E4;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--text);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+    .wrap { width: min(1120px, 100% - 2rem); margin-inline: auto; }
+    .narrow { width: min(820px, 100% - 2rem); margin-inline: auto; }
+
+    .skip {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 10;
+    }
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    /* Header */
+    .site-header .wrap {
+      display: flex; flex-wrap: wrap; gap: .75rem 2rem;
+      align-items: center; justify-content: space-between;
+      padding: 1.25rem 0;
+    }
+    .brand {
+      font-weight: 800; font-size: 1.3rem; letter-spacing: -.01em;
+      color: var(--ink); text-decoration: none;
+    }
+    .site-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+    .site-nav a { color: var(--text); text-underline-offset: 4px; }
+
+    /* Testata */
+    .guida-testa { padding: clamp(1.5rem, 5vw, 3.5rem) 0 clamp(1.5rem, 4vw, 2.5rem); }
+    .torna { display: inline-block; margin-bottom: 1.25rem; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.04; letter-spacing: -.025em; font-weight: 750; color: var(--ink);
+    }
+    .lead { max-width: 40rem; margin: 0; font-size: 1.2rem; color: var(--muted); }
+    .azioni { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.5rem; }
+    .btn {
+      display: inline-block; background: var(--ink); color: #fff; border: 1.5px solid var(--ink);
+      padding: .8rem 1.3rem; border-radius: 6px; font: inherit; font-weight: 700; cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: #15236F; }
+    .btn.secondario { background: var(--white); color: var(--ink); }
+    .btn.secondario:hover { background: var(--paper); }
+
+    /* Indice delle fasi */
+    .indice { margin: 0 0 3rem; padding: 1.25rem 1.5rem; background: var(--white); border: 1.5px solid var(--ink); border-radius: 4px; }
+    .indice h2 { font-size: 1.15rem; margin: 0 0 .6rem; letter-spacing: 0; }
+    .indice ol { margin: 0; padding-left: 1.4rem; columns: 2; column-gap: 2rem; }
+    .indice li { margin: .2rem 0; break-inside: avoid; }
+    .indice a { color: var(--ink); text-underline-offset: 3px; }
+
+    /* Percorso */
+    .percorso { list-style: none; counter-reset: fase; margin: 0; padding: 0; }
+    .fase { counter-increment: fase; position: relative; padding: 0 0 3rem 3.6rem; }
+    .fase::before {
+      content: counter(fase); position: absolute; left: 0; top: 0;
+      width: 2.4rem; height: 2.4rem; border-radius: 50%;
+      background: var(--ink); color: #fff; font-weight: 800; font-size: 1.1rem;
+      display: grid; place-items: center;
+    }
+    .fase::after {
+      content: ""; position: absolute; left: 1.2rem; top: 2.8rem; bottom: .4rem;
+      border-left: 2px dashed var(--dash);
+    }
+    .fase:last-child::after { display: none; }
+    .fase h2 {
+      margin: .1rem 0 .7rem; font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1.12; letter-spacing: -.02em; font-weight: 750; color: var(--ink);
+    }
+    .fase h3 { margin: 1.4rem 0 .4rem; font-size: 1.15rem; color: var(--ink); }
+    .fase p { margin: .6rem 0; max-width: 44rem; }
+    .fase ul.punti { margin: .6rem 0; padding-left: 1.2rem; max-width: 44rem; }
+    .fase ul.punti li { margin: .3rem 0; }
+    .fase a { color: var(--ink); text-underline-offset: 3px; }
+
+    .nota-rossa {
+      margin: 1rem 0; padding: .9rem 1.1rem; background: var(--white);
+      border-left: 3px solid var(--red); border-radius: 0 6px 6px 0; max-width: 44rem;
+    }
+    .nota-rossa p { margin: .3rem 0; }
+    .penna { font-family: "Caveat", cursive; font-weight: 600; font-size: 1.4rem; color: var(--red); margin-right: .25rem; }
+
+    /* Tabella contratti */
+    .tabella-scroll { overflow-x: auto; margin: 1rem 0; max-width: 100%; }
+    .tabella { width: 100%; min-width: 34rem; border-collapse: collapse; background: var(--white); border: 1.5px solid var(--ink); }
+    .tabella caption { text-align: left; font-weight: 750; color: var(--ink); padding: 0 0 .5rem; }
+    .tabella th, .tabella td { text-align: left; padding: .65rem .8rem; border-bottom: 1px dashed var(--dash); vertical-align: top; }
+    .tabella thead th { border-bottom: 2px solid var(--ink); color: var(--ink); }
+
+    /* Checklist */
+    .lista-box { margin: 1rem 0; padding: 1.1rem 1.25rem; background: var(--white); border: 1.5px solid var(--ink); border-radius: 4px; max-width: 44rem; }
+    .lista-testa { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; align-items: baseline; margin-bottom: .5rem; }
+    .lista-testa strong { color: var(--ink); font-size: 1.1rem; }
+    .avanzamento { font-family: "Caveat", cursive; font-weight: 600; font-size: 1.4rem; color: var(--red); }
+    .lista-check { list-style: none; margin: 0; padding: 0; }
+    .lista-check li { border-top: 1px dashed var(--dash); }
+    .lista-check label { display: flex; gap: .7rem; align-items: flex-start; padding: .55rem 0; cursor: pointer; }
+    .lista-check input { flex: none; width: 1.2rem; height: 1.2rem; margin-top: .2rem; accent-color: var(--ink); }
+    .lista-check input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--red); }
+    .piccolo { font-size: .92rem; color: var(--muted); margin: .6rem 0 0; }
+
+    /* Calcolatore */
+    .calc {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem;
+      background: var(--white); border: 1.5px solid var(--ink); border-radius: 8px;
+      padding: clamp(1.1rem, 3vw, 1.75rem); margin: 1rem 0; max-width: 56rem;
+    }
+    .campo { margin-bottom: .9rem; }
+    .campo label { display: block; font-weight: 600; margin-bottom: .3rem; }
+    .euro { position: relative; }
+    .euro::after {
+      content: "€"; position: absolute; right: .85rem; top: 50%;
+      transform: translateY(-50%); color: var(--muted); pointer-events: none;
+    }
+    .calc input[type="text"], .calc select {
+      width: 100%; font: inherit; color: var(--text);
+      padding: .6rem .8rem; border: 1.5px solid #8C99C9; border-radius: 6px; background: var(--white);
+    }
+    .euro input { padding-right: 2.2rem !important; }
+    .risultati { display: flex; flex-direction: column; gap: .5rem; justify-content: center; }
+    .rr { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-bottom: 1px dashed var(--dash); font-variant-numeric: tabular-nums; }
+    .rr span:last-child { white-space: nowrap; font-weight: 700; }
+    .rr.totale { border-bottom: 0; margin-top: .4rem; font-size: 1.1rem; }
+    .rr.totale span:last-child { font-size: 1.7rem; color: var(--ink); background: linear-gradient(transparent 55%, var(--mark) 55%); padding: 0 .25em; }
+    .rr.rec span:last-child { color: var(--muted); font-weight: 600; }
+
+    /* Fonti e footer */
+    .section { padding: clamp(2.5rem, 6vw, 4rem) 0; }
+    .fonti { font-size: .95rem; color: var(--muted); }
+    .fonti ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+    .fonti li { margin: .25rem 0; }
+    .fonti a { color: var(--ink); text-underline-offset: 3px; }
+    .site-footer {
+      background: var(--white); border-top: 1.5px solid var(--ink);
+      padding: 2rem 0 3rem; color: var(--muted); font-size: .95rem;
+    }
+    .site-footer p { margin: 0 0 .5rem; max-width: 46rem; }
+    .site-footer strong { color: var(--ink); }
+
+    @media (max-width: 800px) {
+      .calc { grid-template-columns: 1fr; }
+      .indice ol { columns: 1; }
+    }
+    @media (max-width: 520px) {
+      .fase { padding-left: 2.9rem; }
+      .fase::before { width: 2rem; height: 2rem; font-size: 1rem; }
+      .fase::after { left: 1rem; top: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Fuori Programma</a>
+      <nav class="site-nav" aria-label="Principale">
+        <a href="#fasi">Le fasi</a>
+        <a href="#calcolo">Quanto serve</a>
+        <a href="#primo-mese">Primo mese</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="guida-testa">
+      <div class="wrap">
+        <a class="torna" href="index.html">Torna alla home</a>
+        <h1>Sto per andare a vivere da solo: da dove si comincia</h1>
+        <p class="lead">Dieci fasi, nell'ordine in cui le incontrerai: cercare casa senza farti truffare, capire il contratto, entrare in casa, attivare le utenze, prendere la residenza e arrivare al primo mese senza brutte sorprese.</p>
+        <div class="azioni">
+          <a class="btn" href="#fasi">Inizia dalla fase 1</a>
+          <a class="btn secondario" href="#calcolo">Calcola quanto serve per entrare</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fasi" style="padding-top: 1rem;">
+      <div class="narrow">
+        <nav class="indice" aria-label="Indice delle fasi">
+          <h2>Le dieci fasi</h2>
+          <ol>
+            <li><a href="#f1">Prima di cercare: quanto puoi spendere</a></li>
+            <li><a href="#f2">Cercare casa senza farti truffare</a></li>
+            <li><a href="#f3">La visita: cosa guardare</a></li>
+            <li><a href="#f4">Prima di firmare: le domande da fare</a></li>
+            <li><a href="#f5">Il contratto d'affitto</a></li>
+            <li><a href="#f6">Il giorno della consegna</a></li>
+            <li><a href="#f7">Luce, gas e internet</a></li>
+            <li><a href="#f8">Residenza e burocrazia</a></li>
+            <li><a href="#f9">Costi nascosti e soldi che recuperi</a></li>
+            <li><a href="#primo-mese">Il primo mese: la checklist</a></li>
+          </ol>
+        </nav>
+
+        <ol class="percorso">
+
+          <li class="fase" id="f1">
+            <h2>Prima di cercare: quanto puoi spendere</h2>
+            <p>Il canone è solo una parte di quello che spenderai ogni mese. A questo si aggiungono bollette, spese condominiali, spesa alimentare, trasporti e il telefono. Fai la somma prima di guardare gli annunci, così sai fin dove puoi arrivare.</p>
+            <p>Per fare il conto puoi usare il <a href="index.html#calcolatore">calcolatore della home</a>, che ti dice anche che stipendio netto serve per stare tranquillo secondo la regola 50/30/20.</p>
+            <div class="nota-rossa">
+              <p><span class="penna">Regola empirica:</span> molte guide consigliano di non spendere in affitto più di circa un terzo di quello che guadagni. Non è una legge e dipende dalla città, ma è un buon segnale di allarme se la cifra che hai in mente è molto più alta.</p>
+            </div>
+            <p>Decidi anche quanto vuoi avere da parte quando entri: deposito, prima mensilità e spese iniziali pesano parecchio. Nella <a href="#calcolo">fase 5</a> trovi un calcolatore per stimarle.</p>
+          </li>
+
+          <li class="fase" id="f2">
+            <h2>Cercare casa senza farti truffare</h2>
+            <p>Gli annunci si trovano sui portali immobiliari, nelle agenzie, nei gruppi online e con il passaparola. Gli annunci falsi sono molto comuni, soprattutto sulle offerte che sembrano troppo belle.</p>
+            <h3>I segnali di una truffa</h3>
+            <ul class="punti">
+              <li>Il prezzo è molto più basso di quello delle case simili nella stessa zona.</li>
+              <li>Ti chiedono caparra o anticipi prima di farti vedere la casa.</li>
+              <li>Il "proprietario" è all'estero e vuole mandarti le chiavi per posta dopo il pagamento.</li>
+              <li>Vogliono essere pagati con ricariche, carte prepagate o servizi non rintracciabili.</li>
+              <li>Le foto sembrano da catalogo, oppure sono prese da altri annunci.</li>
+              <li>Parla solo per email o chat e non risponde mai al telefono.</li>
+              <li>Ti chiedono documenti personali già nella fase di ricerca, quando non servono.</li>
+            </ul>
+            <h3>Come proteggerti</h3>
+            <ul class="punti">
+              <li>Visita la casa di persona, o almeno chiedi un video fatto in tempo reale.</li>
+              <li>Non mandare soldi prima di aver visto la casa e il contratto. Se versi qualcosa per bloccarla, fallo con bonifico tracciabile e fatti dare una ricevuta scritta che dice a cosa serve e quando ti viene restituita.</li>
+              <li>Conserva messaggi, email e ricevute.</li>
+              <li>Cerca recensioni o altri annunci dello stesso inserzionista.</li>
+            </ul>
+            <div class="nota-rossa">
+              <p><span class="penna">Se sei caduto in una truffa:</span> rivolgiti alla Polizia Postale, anche online, oppure a polizia o carabinieri, con tutte le prove che hai raccolto.</p>
+            </div>
+          </li>
+
+          <li class="fase" id="f3">
+            <h2>La visita: cosa guardare</h2>
+            <p>La visita dura pochi minuti, ma è il momento in cui scopri la maggior parte dei difetti. Porta il telefono per fare foto e un caricatore per provare le prese.</p>
+            <div class="lista-box">
+              <div class="lista-testa">
+                <strong>Checklist della visita</strong>
+                <span class="avanzamento" id="avanz-visita" aria-live="polite"></span>
+              </div>
+              <ul class="lista-check">
+                <li><label><input type="checkbox" data-lista="visita" data-voce="v1"><span>Muri e soffitti: cerca macchie di umidità e muffa, soprattutto negli angoli e dietro i mobili.</span></label></li>
+                <li><label><input type="checkbox" data-lista="visita" data-voce="v2"><span>Finestre e infissi: si aprono e chiudono bene? Si sentono spifferi?</span></label></li>
+                <li><label><input type="checkbox" data-lista="visita" data-voce="v3"><span>Prese e interruttori: provane qualcuna con il caricatore.</span></label></li>
+                <li><label><input type="checkbox" data-lista="visita" data-voce="v4"><span>Acqua: apri i rubinetti, controlla la pressione, l'acqua calda e gli scarichi.</span></label></li>
+                <li><label><input type="checkbox" data-lista="visita" data-voce="v5"><span>Riscaldamento: autonomo o centralizzato? Guarda la caldaia e chiedi quando è stata controllata.</span></label></li>
+                <li><label><input type="checkbox" data-lista="visita" data-voce="v6"><span>Contatori: dove sono, se sono accesi, e fotografa i numeri e i codici POD e PDR se li vedi.</span></label></li>
+                <li><label><input type="checkbox" data-lista="visita" data-voce="v7"><span>Rumore: ascolta la strada e i vicini, e se puoi torna a un altro orario.</span></label></li>
+                <li><label><input type="checkbox" data-lista="visita" data-voce="v8"><span>Segnale: controlla il telefono dentro casa e chiedi se c'è la fibra.</span></label></li>
+                <li><label><input type="checkbox" data-lista="visita" data-voce="v9"><span>Cucina e mobili: cosa è incluso e in che stato è.</span></label></li>
+                <li><label><input type="checkbox" data-lista="visita" data-voce="v10"><span>Spazi comuni: ascensore, cantina, posto bici o auto, raccolta dei rifiuti.</span></label></li>
+                <li><label><input type="checkbox" data-lista="visita" data-voce="v11"><span>Chiedi l'APE (attestato di prestazione energetica): deve consegnartelo il proprietario.</span></label></li>
+                <li><label><input type="checkbox" data-lista="visita" data-voce="v12"><span>Chiedi quanto sono le spese condominiali e se sono a forfait o a conguaglio.</span></label></li>
+              </ul>
+              <p class="piccolo">Le spunte si salvano solo su questo dispositivo, nel tuo browser.</p>
+            </div>
+          </li>
+
+          <li class="fase" id="f4">
+            <h2>Prima di firmare: le domande da fare</h2>
+            <p>Dopo la visita, e prima di dire di sì, fatti rispondere su queste cose, meglio se per iscritto.</p>
+            <ul class="punti">
+              <li><strong>Canone e spese:</strong> quanto è l'affitto, quanto sono le spese condominiali e cosa comprendono, se sono a forfait o a conguaglio.</li>
+              <li><strong>Riscaldamento:</strong> autonomo o centralizzato, e come viene ripartita la spesa.</li>
+              <li><strong>Tipo e durata del contratto:</strong> libero, concordato, transitorio o per studenti, e per quanto tempo.</li>
+              <li><strong>Deposito:</strong> quante mensilità chiede, e se ti vengono riconosciuti gli interessi.</li>
+              <li><strong>Recesso:</strong> con quanto preavviso puoi andartene se cambi città o lavoro.</li>
+              <li><strong>Aumenti:</strong> se il canone si aggiorna ogni anno con l'indice Istat.</li>
+              <li><strong>Registrazione e cedolare secca:</strong> chi registra il contratto e se il proprietario sceglie la cedolare secca.</li>
+              <li><strong>Residenza:</strong> se puoi trasferirla nella casa. Serve un contratto registrato.</li>
+              <li><strong>Agenzia:</strong> se c'è, quanto chiede a te come compenso.</li>
+              <li><strong>APE e impianti:</strong> se ti consegna l'attestato di prestazione energetica e se gli impianti sono a norma.</li>
+            </ul>
+            <div class="nota-rossa">
+              <p><span class="penna">Segnale d'allarme:</span> se il proprietario non vuole registrare il contratto, o vuole dichiarare un canone diverso da quello che paghi davvero, non è un favore a te. Un contratto non registrato è nullo e senza registrazione non puoi nemmeno dimostrare la residenza.</p>
+            </div>
+          </li>
+
+          <li class="fase" id="f5">
+            <h2>Il contratto d'affitto</h2>
+            <p>Leggilo per intero prima di firmare. Questi sono i contratti abitativi più comuni.</p>
+            <div class="tabella-scroll">
+              <table class="tabella">
+                <caption>I contratti d'affitto abitativi più comuni</caption>
+                <thead>
+                  <tr><th scope="col">Tipo</th><th scope="col">Durata</th><th scope="col">Come funziona</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Canone libero (4+4)</th><td>4 anni, rinnovo automatico di altri 4</td><td>Il canone è deciso liberamente tra proprietario e inquilino.</td></tr>
+                  <tr><th scope="row">Canone concordato (3+2)</th><td>3 anni, rinnovo automatico di altri 2</td><td>Il canone segue gli accordi del tuo territorio e il proprietario ha vantaggi fiscali.</td></tr>
+                  <tr><th scope="row">Transitorio</th><td>Fino a 18 mesi</td><td>Ammesso solo se nel contratto sono scritte esigenze specifiche e documentate. Senza, si applica la durata di 4 anni.</td></tr>
+                  <tr><th scope="row">Studenti universitari fuori sede</th><td>Da 6 mesi a 3 anni</td><td>Il canone segue gli accordi territoriali. Disdetta con almeno 1 mese di preavviso, o quello scritto nel contratto, che non può superare 3 mesi.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Se vuoi andartene prima</h3>
+            <p>Nei contratti a canone libero o concordato puoi recedere con 6 mesi di preavviso, ma solo per gravi motivi, come un trasferimento, un cambio nel nucleo familiare o una malattia. Il contratto può prevedere un preavviso più breve o il recesso anche senza motivo. Chiedi che sia scritto, perché è una delle clausole che ti cambia di più la vita.</p>
+
+            <h3>Deposito cauzionale e mensilità anticipate</h3>
+            <ul class="punti">
+              <li>Il deposito non può superare <strong>tre mensilità</strong> del canone.</li>
+              <li>Matura interessi legali, che ti spettano a fine contratto o ogni anno se lo chiedi. Una clausola che li esclude è nulla.</li>
+              <li>A fine contratto va restituito. Se ci sono danni, il proprietario deve accordarsi con te o rivolgersi a un giudice, e non può semplicemente trattenerlo.</li>
+              <li>Non usare il deposito per saltare gli ultimi mesi di affitto: non è consentito.</li>
+              <li>Le <strong>mensilità anticipate</strong> sono un'altra cosa: sono mesi di affitto pagati prima, che vengono scalati dai pagamenti.</li>
+            </ul>
+
+            <h3>Registrazione e tasse sul contratto</h3>
+            <ul class="punti">
+              <li>Il contratto va registrato all'Agenzia delle Entrate <strong>entro 30 giorni</strong> dalla firma. Può farlo il proprietario o anche tu.</li>
+              <li>L'imposta di registro è il 2% del canone annuo, con un minimo di 67 euro, e di norma si divide a metà. Il proprietario può accollarsi anche la tua parte, ma non il contrario. Per alcuni canoni concordati è più bassa.</li>
+              <li>Se il proprietario sceglie la <strong>cedolare secca</strong> (21% sul canone libero, 10% in certi casi sul concordato), tu non paghi né imposta di registro né bollo, e il canone non può essere aggiornato con l'Istat durante l'opzione.</li>
+            </ul>
+
+            <h3>L'agenzia e le altre clausole</h3>
+            <ul class="punti">
+              <li>Il compenso dell'agenzia di solito si divide a metà tra proprietario e inquilino, salvo una clausola diversa. È dovuto solo se l'agenzia ha davvero contribuito all'accordo.</li>
+              <li>Controlla che l'agenzia sia iscritta al registro delle imprese. Se non lo è, il compenso non è dovuto.</li>
+              <li>Il contratto deve contenere una dichiarazione in cui dici di aver ricevuto l'APE.</li>
+              <li>Le spese condominiali ordinarie sono a tuo carico solo per le voci previste, e puoi chiedere il dettaglio e vedere i documenti.</li>
+            </ul>
+
+            <h3 id="calcolo">Quanto devi avere pronto per entrare in casa</h3>
+            <p>Inserisci i dati del tuo contratto. Il calcolo è una stima prudente, pensata per il canone libero.</p>
+            <form class="calc" onsubmit="return false" aria-label="Calcolatore dei costi iniziali">
+              <div>
+                <div class="campo">
+                  <label for="c-canone">Canone mensile</label>
+                  <div class="euro"><input id="c-canone" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+                </div>
+                <div class="campo">
+                  <label for="c-dep">Mensilità di deposito (massimo 3)</label>
+                  <select id="c-dep">
+                    <option value="0">Nessuna</option>
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="c-ant">Mensilità pagate subito, compresa la prima</label>
+                  <select id="c-ant">
+                    <option value="0">Nessuna</option>
+                    <option value="1" selected>1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="c-ced">Il proprietario usa la cedolare secca?</label>
+                  <select id="c-ced">
+                    <option value="no" selected>No, o non lo so</option>
+                    <option value="si">Sì</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="c-ag">Compenso dell'agenzia a tuo carico</label>
+                  <div class="euro"><input id="c-ag" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+                </div>
+                <div class="campo">
+                  <label for="c-arr">Arredo, elettrodomestici e trasloco</label>
+                  <div class="euro"><input id="c-arr" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+                </div>
+                <div class="campo">
+                  <label for="c-ut">Attivazione di utenze e internet</label>
+                  <div class="euro"><input id="c-ut" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+                </div>
+              </div>
+              <div class="risultati" aria-live="polite">
+                <div class="rr"><span>Deposito cauzionale</span><span id="r-dep">0 €</span></div>
+                <div class="rr"><span>Mensilità pagate subito</span><span id="r-ant">0 €</span></div>
+                <div class="rr"><span>Tua quota di imposta di registro</span><span id="r-reg">0 €</span></div>
+                <div class="rr"><span>Agenzia</span><span id="r-ag">0 €</span></div>
+                <div class="rr"><span>Arredo e trasloco</span><span id="r-arr">0 €</span></div>
+                <div class="rr"><span>Utenze e internet</span><span id="r-ut">0 €</span></div>
+                <div class="rr totale"><span>Da avere pronto</span><span id="r-tot">0 €</span></div>
+                <div class="rr rec"><span>Di cui il deposito, che ti torna a fine contratto</span><span id="r-rec">0 €</span></div>
+                <p class="piccolo" id="r-nota">Compila almeno il canone per vedere il conto.</p>
+              </div>
+            </form>
+          </li>
+
+          <li class="fase" id="f6">
+            <h2>Il giorno della consegna</h2>
+            <p>È il momento in cui conviene essere pignoli. Quello che documenti oggi ti protegge quando lascerai la casa.</p>
+            <ul class="punti">
+              <li><strong>Verbale di consegna:</strong> scrivi e firma con il proprietario lo stato di ogni stanza, dei mobili e degli elettrodomestici, e annota ogni difetto che vedi.</li>
+              <li><strong>Foto e video con data:</strong> fotografa ogni stanza, anche i difetti piccoli, e conserva i file in un posto sicuro.</li>
+              <li><strong>Contatori:</strong> fotografa luce, gas e acqua con i numeri ben leggibili. Ti servono per le utenze e per non pagare i consumi di chi c'era prima.</li>
+              <li><strong>Chiavi:</strong> controlla che ci siano tutte quelle che ti hanno promesso, comprese cantina e cassetta della posta.</li>
+              <li><strong>Documenti:</strong> fatti dare una copia del contratto registrato, dell'APE e, se c'è, della dichiarazione di conformità degli impianti.</li>
+              <li><strong>Ricevute:</strong> chiedi una ricevuta di tutto quello che paghi, e paga sempre con bonifico.</li>
+            </ul>
+          </li>
+
+          <li class="fase" id="f7">
+            <h2>Luce, gas e internet</h2>
+            <p>Le utenze si attivano con una <strong>voltura</strong> se i contatori sono accesi e il contratto è ancora intestato a chi c'era prima, o con un <strong>subentro</strong> se i contatori sono spenti.</p>
+            <h3>Cosa ti serve</h3>
+            <ul class="punti">
+              <li>I tuoi dati personali e il codice fiscale.</li>
+              <li>I codici <strong>POD</strong> (luce) e <strong>PDR</strong> (gas), che trovi su una vecchia bolletta o sul contatore.</li>
+              <li>La lettura dei contatori che hai fotografato.</li>
+              <li>Il contratto di affitto, che si può anche dichiarare con un'autocertificazione.</li>
+            </ul>
+            <h3>Tempi e costi indicativi</h3>
+            <p>Secondo luce-gas.it la voltura richiede circa 5 giorni lavorativi sia per la luce sia per il gas. Il subentro richiede circa 7 giorni lavorativi per la luce e 12 per il gas. Sul gas c'è un contributo al distributore, e il fornitore aggiunge un suo costo di attivazione, di circa 23 euro nell'esempio che abbiamo consultato. Gli importi cambiano da zona a zona, quindi chiedi il preventivo prima di firmare.</p>
+            <div class="nota-rossa">
+              <p><span class="penna">Le bollette di chi c'era prima</span> restano a lui: se le utenze erano intestate al proprietario, è il proprietario che deve recuperarle dall'inquilino precedente, non tu.</p>
+            </div>
+            <h3>Internet e acqua</h3>
+            <p>Chiedi l'attivazione di internet appena firmi, perché può richiedere tempo. Per l'acqua informati con l'amministratore o il gestore: in molti condomini il contatore è unico e il costo si divide con le spese condominiali.</p>
+            <p>Quando arriva la prima bolletta della luce, la <a href="come-leggere-la-bolletta.html">guida sulla bolletta</a> ti spiega ogni voce.</p>
+          </li>
+
+          <li class="fase" id="f8">
+            <h2>Residenza e burocrazia</h2>
+            <h3>Il cambio di residenza</h3>
+            <p>Devi comunicare il trasferimento entro circa <strong>20 giorni</strong> da quando ti trasferisci. Si può fare online dal portale ANPR con SPID, CIE o CNS, oppure allo sportello dell'anagrafe del Comune dove vai a vivere.</p>
+            <ul class="punti">
+              <li><strong>Cosa serve:</strong> documento di identità valido, codice fiscale e, per chi è in affitto, il contratto di locazione registrato.</li>
+              <li><strong>Tempi:</strong> il Comune registra la richiesta entro 2 giorni lavorativi, poi ci sono controlli che possono durare fino a 45 giorni. Se tutto va bene, la residenza vale dalla data in cui hai presentato la richiesta.</li>
+            </ul>
+            <p>Avere la residenza nella casa non è una formalità: conta per le tasse sulla luce (le accise sono agevolate per chi risiede in casa, con una potenza fino a 3 kW), per il medico di base della tua zona e per il canone TV, che si addebita in bolletta solo nelle case dove hai la residenza.</p>
+            <h3>TARI, la tassa sui rifiuti</h3>
+            <p>Va comunicata al Comune quando occupi una casa. Secondo un articolo di Informazione Fiscale di settembre 2026, i tempi per farlo sono stati accorciati a 90 giorni dall'inizio dell'occupazione. Le regole variano da Comune a Comune, quindi controlla sul sito del tuo.</p>
+            <h3>Il medico di base</h3>
+            <p>Se cambi Comune o zona di ASL, di solito devi scegliere un nuovo medico di base presso la ASL della tua nuova residenza.</p>
+          </li>
+
+          <li class="fase" id="f9">
+            <h2>Costi nascosti e soldi che recuperi</h2>
+            <h3>I costi che non ti aspetti</h3>
+            <ul class="punti">
+              <li><strong>Spese condominiali:</strong> pagherai la tua parte di pulizia delle scale, ascensore, luce delle parti comuni e riscaldamento. Il portiere si divide, di solito, 90% a te e 10% al proprietario. Le richieste vanno pagate entro due mesi e hai diritto al dettaglio.</li>
+              <li><strong>Piccole riparazioni:</strong> sono a tuo carico, per esempio il rubinetto che gocciola o la tinteggiatura per l'usura. Le riparazioni strutturali e di maggiore entità spettano al proprietario.</li>
+              <li><strong>Quote fisse in bolletta:</strong> luce e gas hanno costi che paghi anche se consumi poco.</li>
+              <li><strong>TARI e canone TV:</strong> sono tasse che si sommano all'affitto.</li>
+              <li><strong>Arredi e piccoli acquisti:</strong> pentole, lenzuola, lampadine, tende. Sommati, pesano.</li>
+            </ul>
+            <h3>I soldi che puoi recuperare</h3>
+            <p>Se hai tra i 20 e i 30 anni e un reddito entro circa 15.500 euro, puoi avere una detrazione sull'affitto di casa tua nei primi anni. Secondo gli articoli che abbiamo consultato, è il 20% del canone, fino a 2.000 euro l'anno, con un minimo di 991,60 euro, per i primi quattro anni. Vale per una casa o una stanza che sia la tua residenza e sia diversa da quella dei tuoi genitori, e si richiede nella dichiarazione dei redditi dell'anno dopo. Paga con bonifico e conserva le ricevute.</p>
+            <div class="nota-rossa">
+              <p><span class="penna">Controlla:</span> importi e requisiti cambiano. Prima di contare su questa detrazione verifica le regole aggiornate sul sito dell'Agenzia delle Entrate o chiedi a un CAF.</p>
+            </div>
+          </li>
+
+          <li class="fase" id="primo-mese">
+            <h2>Il primo mese: la checklist</h2>
+            <p>Ecco tutto quello che conviene aver fatto entro il primo mese di vita nella nuova casa.</p>
+            <div class="lista-box">
+              <div class="lista-testa">
+                <strong>Checklist del primo mese</strong>
+                <span class="avanzamento" id="avanz-mese" aria-live="polite"></span>
+              </div>
+              <ul class="lista-check">
+                <li><label><input type="checkbox" data-lista="mese" data-voce="m1"><span>Contratto firmato e registrato: ho il numero o la ricevuta di registrazione.</span></label></li>
+                <li><label><input type="checkbox" data-lista="mese" data-voce="m2"><span>Deposito e prima mensilità pagati con bonifico, con ricevuta scritta.</span></label></li>
+                <li><label><input type="checkbox" data-lista="mese" data-voce="m3"><span>Verbale di consegna firmato, con foto e video di ogni stanza.</span></label></li>
+                <li><label><input type="checkbox" data-lista="mese" data-voce="m4"><span>Letture di luce, gas e acqua fotografate il giorno dell'ingresso.</span></label></li>
+                <li><label><input type="checkbox" data-lista="mese" data-voce="m5"><span>Voltura o subentro di luce e gas richiesti.</span></label></li>
+                <li><label><input type="checkbox" data-lista="mese" data-voce="m6"><span>Internet richiesto.</span></label></li>
+                <li><label><input type="checkbox" data-lista="mese" data-voce="m7"><span>Cambio di residenza presentato entro circa 20 giorni.</span></label></li>
+                <li><label><input type="checkbox" data-lista="mese" data-voce="m8"><span>TARI comunicata al Comune.</span></label></li>
+                <li><label><input type="checkbox" data-lista="mese" data-voce="m9"><span>Copia di contratto, APE e verbale salvata in un posto sicuro (anche in cloud).</span></label></li>
+                <li><label><input type="checkbox" data-lista="mese" data-voce="m10"><span>Numeri utili salvati: proprietario, amministratore, idraulico, fornitori.</span></label></li>
+                <li><label><input type="checkbox" data-lista="mese" data-voce="m11"><span>Assicurazione sulla casa valutata (per i tuoi oggetti e per i danni che potresti causare).</span></label></li>
+                <li><label><input type="checkbox" data-lista="mese" data-voce="m12"><span>Promemoria in calendario: affitto, condominio e scadenza dell'offerta della luce.</span></label></li>
+              </ul>
+              <p class="piccolo">Le spunte si salvano solo su questo dispositivo, nel tuo browser.</p>
+            </div>
+            <p>Hai finito. Se qualcosa non torna con la prima bolletta della luce, ti aiuta la <a href="come-leggere-la-bolletta.html">guida sulla bolletta</a>.</p>
+          </li>
+        </ol>
+
+        <div class="fonti">
+          <strong>Fonti consultate il 6 dicembre 2026</strong>
+          <ul>
+            <li><a href="https://agenziaentrate.gov.it/portale/documents/20143/3015794/GUIDA%2BAFFITTI%2B17%2BOTTOBRE%2BINTERNET%2B%281%29.pdf">Agenzia delle Entrate, guida sugli affitti</a> (aggiornata al 30 settembre 2022)</li>
+            <li><a href="https://WWW.TO.CAMCOM.IT/sites/default/files/regolazione-mercato/Guida_Locazioni_ad_uso_abitativo.pdf">Camera di commercio di Torino, guida alle locazioni a uso abitativo</a> (ottobre 2022)</li>
+            <li><a href="https://www.immobiliare.it/news/economia/contratti-e-documenti/quante-mensilita-si-possono-chiedere-per-la-cauzione-di-una-casa-in-affitto-237067/">Immobiliare.it, deposito cauzionale</a></li>
+            <li><a href="https://www.money.it/affitti-truffe-come-riconoscere-denunciare-polizia-postale">Money.it, truffe sugli affitti</a></li>
+            <li><a href="https://luce-gas.it/trasloco/voltura/contratto-affitto">Luce-gas.it, voltura e subentro con contratto d'affitto</a></li>
+            <li><a href="https://www.informazionefiscale.it/tari-scadenza-comunicazione-cambio-residenza-voltura-cessazione">Informazione Fiscale, TARI e cambio di residenza</a></li>
+            <li><a href="https://www.altroconsumo.it/casa-energia/casa-condominio/news/manutenzione-casa-chi-paga">Altroconsumo, manutenzione: chi paga</a></li>
+            <li><a href="https://www.money.it/contratto-affitto-chi-paga-agenzia">Money.it, chi paga l'agenzia</a></li>
+            <li><a href="https://www.pmi.it/pubblica-amministrazione/servizi-online/404618/come-fare-cambio-di-residenza-anche-online.html">PMI.it, cambio di residenza</a></li>
+            <li><a href="https://www.money.it/come-cambiare-residenza-la-procedura-completa">Money.it, come cambiare residenza</a></li>
+            <li><a href="https://www.money.it/cedolare-secca-2026-come-funziona-quanto-si-paga">Money.it, cedolare secca 2026</a></li>
+            <li><a href="https://www.informazionefiscale.it/Bonus-affitto-giovani-detrazione-modello-730-2024">Informazione Fiscale, bonus affitto giovani</a></li>
+            <li><a href="https://www.finanza.com/fisco/tasse-e-imposte/bonus-affitto-giovani-requisiti-importi">Finanza.com, bonus affitto giovani</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Fuori Programma</strong> è una guida a scopo informativo e non sostituisce un consulente o un avvocato. Leggi, tasse e regole dei Comuni cambiano: controlla sempre le fonti ufficiali e leggi il tuo contratto.</p>
+      <p>Aggiornato a dicembre 2026.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* Checklist salvate nel browser */
+      var CHIAVE = 'fp-vivere-da-soli-v1';
+      var stato = {};
+      try { stato = JSON.parse(localStorage.getItem(CHIAVE) || '{}') || {}; } catch (e) { stato = {}; }
+      var caselle = [].slice.call(document.querySelectorAll('input[data-voce]'));
+
+      function salva() {
+        try { localStorage.setItem(CHIAVE, JSON.stringify(stato)); } catch (e) {}
+      }
+      function conta() {
+        ['visita', 'mese'].forEach(function (lista) {
+          var tot = 0, fatte = 0;
+          caselle.forEach(function (c) {
+            if (c.getAttribute('data-lista') === lista) { tot++; if (c.checked) fatte++; }
+          });
+          var el = document.getElementById('avanz-' + lista);
+          if (el) { el.textContent = fatte + ' su ' + tot; }
+        });
+      }
+      caselle.forEach(function (c) {
+        var k = c.getAttribute('data-voce');
+        if (stato[k]) { c.checked = true; }
+        c.addEventListener('change', function () {
+          if (c.checked) { stato[k] = 1; } else { delete stato[k]; }
+          salva(); conta();
+        });
+      });
+      conta();
+
+      /* Calcolatore dei costi iniziali */
+      var fmt = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+      function num(id) {
+        var n = parseFloat(String(document.getElementById(id).value).replace(',', '.'));
+        return isFinite(n) && n > 0 ? n : 0;
+      }
+      function sel(id) { return parseInt(document.getElementById(id).value, 10) || 0; }
+      function metti(id, v) { document.getElementById(id).textContent = fmt.format(v); }
+
+      function calcola() {
+        var canone = num('c-canone');
+        var dep = Math.min(sel('c-dep'), 3) * canone;
+        var ant = sel('c-ant') * canone;
+        var registro = 0;
+        if (document.getElementById('c-ced').value !== 'si' && canone > 0) {
+          registro = Math.max(canone * 12 * 0.02, 67) / 2;
+        }
+        var ag = num('c-ag'), arr = num('c-arr'), ut = num('c-ut');
+        var tot = dep + ant + registro + ag + arr + ut;
+        metti('r-dep', dep); metti('r-ant', ant); metti('r-reg', registro);
+        metti('r-ag', ag); metti('r-arr', arr); metti('r-ut', ut);
+        metti('r-tot', tot); metti('r-rec', dep);
+        var nota = document.getElementById('r-nota');
+        if (canone <= 0) {
+          nota.textContent = 'Compila almeno il canone per vedere il conto.';
+        } else {
+          nota.textContent = 'Equivale a circa ' + (tot / canone).toFixed(1).replace('.', ',') + ' mensilità di affitto. L\'imposta di registro è calcolata al 2% con minimo di 67 euro e divisa a metà, e può essere più bassa nei concordati.';
+        }
+      }
+      ['c-canone', 'c-ag', 'c-arr', 'c-ut'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', calcola);
+      });
+      ['c-dep', 'c-ant', 'c-ced'].forEach(function (id) {
+        document.getElementById(id).addEventListener('change', calcola);
+      });
+      calcola();
+    })();
+  </script>
+</body>
+</html>
